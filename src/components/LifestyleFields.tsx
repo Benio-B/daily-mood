@@ -9,6 +9,16 @@ export interface LifestyleState {
   sleepQuality: SleepQuality;
 }
 
+export const NOT_APPLICABLE = -1;
+
+export function isNotApplicable(v: number): boolean {
+  return v === NOT_APPLICABLE;
+}
+
+export function displayCount(v: number): string {
+  return isNotApplicable(v) ? '-' : String(v);
+}
+
 export const defaultLifestyle: LifestyleState = {
   hadBreakfast: false,
   cigarettes: 0,
@@ -117,7 +127,7 @@ function NumberField({ icon: Icon, label, value, onChange, bare }: NumberFieldPr
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => onChange(Math.max(0, value - 1))}
+          onClick={() => onChange(isNotApplicable(value) ? 0 : Math.max(0, value - 1))}
           className="w-10 h-10 rounded-lg bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 font-bold text-lg flex items-center justify-center transition-colors"
         >
           −
@@ -125,13 +135,14 @@ function NumberField({ icon: Icon, label, value, onChange, bare }: NumberFieldPr
         <input
           type="number"
           min={0}
-          value={value}
+          value={displayCount(value)}
+          disabled={isNotApplicable(value)}
           onChange={(e) => onChange(Math.max(0, parseInt(e.target.value) || 0))}
-          className="w-16 text-center px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+          className="w-16 text-center px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 disabled:opacity-60"
         />
         <button
           type="button"
-          onClick={() => onChange(value + 1)}
+          onClick={() => onChange(isNotApplicable(value) ? 1 : value + 1)}
           className="w-10 h-10 rounded-lg bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 font-bold text-lg flex items-center justify-center transition-colors"
         >
           +

@@ -126,25 +126,53 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
     });
   };
 
-  const dayNamesLong = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const escapeCsv = (value: string | number | boolean | null | undefined): string => {
+    const str = value === null || value === undefined ? '' : String(value);
+    if (/[";\n]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
 
-  const exportTxt = () => {
+  const exportCsv = () => {
+    const header = [
+      'Date',
+      'Humeur',
+      'Petit-déjeuner',
+      'Cigarettes',
+      'Verres officiels',
+      'Verres officieux',
+      'Qualité de sommeil',
+      'Pourquoi',
+    ];
+    const sleepLabels: Record<string, string> = {
+      '': 'Non renseigné',
+      pas_ouf: 'Pas ouf',
+      mieux: 'Mieux',
+      bien: 'Bien',
+      super_bien: 'Super bien',
+    };
     const sorted = [...moods].sort((a, b) => a.date.localeCompare(b.date));
-    const lines = sorted.map(mood => {
-      const [year, month, day] = mood.date.split('-').map(Number);
-      const date = new Date(year, month - 1, day);
-      const dayName = dayNamesLong[date.getDay()];
-      const monthName = monthNames[month - 1].toLowerCase();
-      const label = getMoodLabel(mood.mood_type);
-      const breakfast = mood.had_breakfast ? 'true' : 'false';
-      const why = mood.why || '';
-      return `${dayName} ${day} ${monthName} ${year} ; ${label} ; ${breakfast} ; ${why}`;
-    });
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const lines = sorted.map(mood =>
+      [
+        mood.date,
+        mood.mood_type ? getMoodLabel(mood.mood_type) : '',
+        mood.had_breakfast ? 'Oui' : 'Non',
+        mood.cigarettes < 0 ? '' : mood.cigarettes,
+        mood.drinks_official < 0 ? '' : mood.drinks_official,
+        mood.drinks_unofficial < 0 ? '' : mood.drinks_unofficial,
+        sleepLabels[mood.sleep_quality] ?? '',
+        mood.why || '',
+      ]
+        .map(escapeCsv)
+        .join(';')
+    );
+    const csv = '\ufeff' + [header.join(';'), ...lines].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'humeurs.txt';
+    a.download = 'humeurs.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -334,9 +362,9 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
             </div>
             <div className="flex gap-2 items-center">
               <button
-                onClick={exportTxt}
+                onClick={exportCsv}
                 className="flex items-center gap-1.5 px-3 py-1 text-sm rounded-lg font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                title="Exporter en .txt"
+                title="Exporter en .csv"
               >
                 <Download size={15} />
                 Exporter
