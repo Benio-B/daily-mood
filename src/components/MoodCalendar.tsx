@@ -103,6 +103,7 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
       drinksOfficial: lifestyle.drinksOfficial,
       drinksUnofficial: lifestyle.drinksUnofficial,
       sleepQuality: lifestyle.sleepQuality,
+      didSport: lifestyle.didSport,
     });
     const updatedMoods = await getMoods();
     setMoods(updatedMoods);
@@ -143,6 +144,7 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
       'Verres officiels',
       'Verres officieux',
       'Qualité de sommeil',
+      'Sport',
       'Pourquoi',
     ];
     const sleepLabels: Record<string, string> = {
@@ -162,6 +164,7 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
         mood.drinks_official < 0 ? '' : mood.drinks_official,
         mood.drinks_unofficial < 0 ? '' : mood.drinks_unofficial,
         sleepLabels[mood.sleep_quality] ?? '',
+        mood.did_sport === null ? '' : mood.did_sport ? 'Oui' : 'Non',
         mood.why || '',
       ]
         .map(escapeCsv)
@@ -337,6 +340,7 @@ export function MoodCalendar({ onBack, theme, onToggleTheme }: MoodCalendarProps
             currentDrinksOfficial={mood?.drinks_official}
             currentDrinksUnofficial={mood?.drinks_unofficial}
             currentSleepQuality={mood?.sleep_quality}
+            currentDidSport={mood?.did_sport}
           />
         );
       })()}

@@ -46,6 +46,7 @@ export function MoodSelector({ onViewCalendar, theme, onToggleTheme }: MoodSelec
           drinksOfficial: existing.drinks_official,
           drinksUnofficial: existing.drinks_unofficial,
           sleepQuality: existing.sleep_quality,
+          didSport: existing.did_sport,
         });
         setWhy(existing.why || '');
       } catch (error) {
@@ -74,6 +75,7 @@ export function MoodSelector({ onViewCalendar, theme, onToggleTheme }: MoodSelec
         drinksOfficial: life.drinksOfficial,
         drinksUnofficial: life.drinksUnofficial,
         sleepQuality: life.sleepQuality,
+        didSport: life.didSport,
       });
       setSaveStatus('saved');
       setTimeout(() => setSaveStatus('idle'), 2000);

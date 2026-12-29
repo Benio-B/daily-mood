@@ -14,6 +14,7 @@ interface MoodEditModalProps {
   currentDrinksOfficial?: number;
   currentDrinksUnofficial?: number;
   currentSleepQuality?: SleepQuality;
+  currentDidSport?: boolean | null;
 }
 
 export function MoodEditModal({
@@ -27,6 +28,7 @@ export function MoodEditModal({
   currentDrinksOfficial,
   currentDrinksUnofficial,
   currentSleepQuality,
+  currentDidSport,
 }: MoodEditModalProps) {
   const [verified, setVerified] = useState(false);
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(currentMood || null);
@@ -36,6 +38,7 @@ export function MoodEditModal({
     drinksOfficial: currentDrinksOfficial ?? defaultLifestyle.drinksOfficial,
     drinksUnofficial: currentDrinksUnofficial ?? defaultLifestyle.drinksUnofficial,
     sleepQuality: currentSleepQuality ?? defaultLifestyle.sleepQuality,
+    didSport: currentDidSport ?? defaultLifestyle.didSport,
   });
   const [why, setWhy] = useState(currentWhy || '');
   const [answer, setAnswer] = useState('');

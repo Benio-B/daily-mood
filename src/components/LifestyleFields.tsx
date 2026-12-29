@@ -1,4 +1,4 @@
-import { Cigarette, Wine, Moon } from 'lucide-react';
+import { Cigarette, Wine, Moon, Dumbbell } from 'lucide-react';
 import type { SleepQuality } from '../lib/supabase';
 
 export interface LifestyleState {
@@ -7,6 +7,7 @@ export interface LifestyleState {
   drinksOfficial: number;
   drinksUnofficial: number;
   sleepQuality: SleepQuality;
+  didSport: boolean | null;
 }
 
 export const NOT_APPLICABLE = -1;
@@ -25,6 +26,7 @@ export const defaultLifestyle: LifestyleState = {
   drinksOfficial: 0,
   drinksUnofficial: 0,
   sleepQuality: '',
+  didSport: null,
 };
 
 const sleepOptions: Array<{ value: SleepQuality; label: string }> = [
@@ -81,6 +83,11 @@ export function LifestyleFields({ value, onChange, variant = 'card' }: Lifestyle
       <SleepField
         value={value.sleepQuality}
         onChange={(sleepQuality) => onChange({ ...value, sleepQuality })}
+      />
+
+      <SportField
+        value={value.didSport}
+        onChange={(didSport) => onChange({ ...value, didSport })}
       />
     </div>
   );
@@ -174,6 +181,43 @@ function SleepField({ value, onChange }: SleepFieldProps) {
               value === opt.value
                 ? 'bg-indigo-600 text-white border-indigo-600'
                 : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-indigo-300 dark:hover:border-indigo-500'
+            }`}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface SportFieldProps {
+  value: boolean | null;
+  onChange: (value: boolean | null) => void;
+}
+
+function SportField({ value, onChange }: SportFieldProps) {
+  const options: Array<{ val: boolean | null; label: string }> = [
+    { val: true, label: 'Oui' },
+    { val: false, label: 'Non' },
+  ];
+
+  return (
+    <div className="space-y-2">
+      <label className="flex items-center gap-2 text-gray-800 dark:text-gray-200 font-semibold text-sm">
+        <Dumbbell size={18} className="text-green-600 dark:text-green-400" />
+        Est-ce que tu as fait du sport ?
+      </label>
+      <div className="grid grid-cols-2 gap-2">
+        {options.map((opt) => (
+          <button
+            key={opt.label}
+            type="button"
+            onClick={() => onChange(value === opt.val ? null : opt.val)}
+            className={`px-3 py-2 rounded-lg text-sm font-medium transition-all border-2 ${
+              value === opt.val
+                ? 'bg-green-600 text-white border-green-600'
+                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-green-300 dark:hover:border-green-500'
             }`}
           >
             {opt.label}

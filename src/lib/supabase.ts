@@ -18,6 +18,7 @@ export interface Mood {
   drinks_official: number;
   drinks_unofficial: number;
   sleep_quality: SleepQuality;
+  did_sport: boolean | null;
   created_at: string;
   updated_at: string;
 }

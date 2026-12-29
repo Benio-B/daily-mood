@@ -8,6 +8,7 @@ export interface MoodEntry {
   drinksOfficial: number;
   drinksUnofficial: number;
   sleepQuality: SleepQuality;
+  didSport: boolean | null;
 }
 
 export async function saveMood(date: string, entry: MoodEntry): Promise<void> {
@@ -22,6 +23,7 @@ export async function saveMood(date: string, entry: MoodEntry): Promise<void> {
       drinks_official: entry.drinksOfficial,
       drinks_unofficial: entry.drinksUnofficial,
       sleep_quality: entry.sleepQuality,
+      did_sport: entry.didSport,
       updated_at: new Date().toISOString()
     }, {
       onConflict: 'date'
